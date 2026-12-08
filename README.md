@@ -21,7 +21,7 @@ Lalu jalankan `/mcp`, pilih **landingin**, dan **Authenticate**: login ke Landin
 
 Pengguna Claude di web, desktop, atau HP tidak perlu plugin: cukup tambahkan connector kustom dengan URL `https://app.landingin.id/mcp` (petunjuknya ada di dashboard Landingin, menu **Hubungkan Claude**).
 
-Alternatif tanpa OAuth (mis. untuk otomasi): paket npm `landingin-mcp` dengan API key, lihat [npm `landingin-mcp`](https://www.npmjs.com/package/landingin-mcp).
+Alternatif tanpa OAuth (mis. untuk otomasi): paket `landingin-mcp` dengan API key (belum terbit di npm).
 
 ## Struktur
 
