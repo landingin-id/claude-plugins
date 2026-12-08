@@ -23,7 +23,8 @@ Beri setiap poin status ✅ baik, ⚠️ perlu perbaikan, atau ❌ masalah besar
 6. **Bukti**: apakah ada testimoni, angka, atau jaminan yang nyata? Tandai klaim yang terdengar dikarang karena itu merusak kepercayaan.
 7. **Keberatan**: harga, ongkir, garansi, cara pesan, dan waktu proses. Sudah terjawab?
 8. **SEO**: `title` (≤ 60 karakter, ada kata kunci produk) dan `description` (120–160 karakter).
-9. **Konsistensi mobile**: elemen dengan `hiddenOn` berpasangan. Apakah versi desktop dan mobile menyampaikan pesan yang sama?
+9. **Sisa template**: apakah FAQ (`items` pada elemen `accordion`) dan hitung mundur (`countdown`) masih berisi isi bawaan template atau urgensi tanpa promo nyata? Perbaiki lewat `items`/`countdown`, atau sembunyikan dengan `hidden: true`.
+10. **Konsistensi mobile**: elemen dengan `hiddenOn` berpasangan. Apakah versi desktop dan mobile menyampaikan pesan yang sama?
 
 ## 3. Usulkan perbaikan
 
@@ -36,6 +37,7 @@ Beri setiap poin status ✅ baik, ⚠️ perlu perbaikan, atau ❌ masalah besar
 ## 4. Terapkan bila disetujui
 
 1. Setelah pengguna setuju (semua usulan atau sebagian), kirim satu `update_page_content` dan, bila perlu, `update_page_seo`.
+   Masalah alur (bagian hilang atau urutan janggal) diperbaiki dengan `add_library_section` dan `arrange_sections`; masalah tampilan (warna tidak konsisten, kontras rendah) dengan `apply_brand_kit`. Setiap perubahan menyimpan versi riwayat, jadi bisa dibatalkan dengan `restore_version`.
 2. Ingatkan pengguna untuk menutup editor situs itu selama perubahan diterapkan.
 3. Perubahan tersimpan sebagai draf. Tawarkan `publish_page` dan jalankan hanya setelah pengguna setuju.
 4. Sarankan cara mengukur dampaknya: bandingkan konversi sebelum dan sesudah di menu Analytics Landingin, atau uji dua versi dengan fitur A/B testing (Experiments) bila pengguna punya traffic yang cukup.

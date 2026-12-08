@@ -21,12 +21,13 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
 
 ## 2. Pilih template
 
-1. `list_templates` dengan `search` yang sesuai kategori bisnis (mis. `kuliner`, `kursus`, `skincare`, `jasa`, `properti`, `event`). Kalau hasilnya kosong, ulangi dengan kata kunci yang lebih umum, atau tanpa search.
+1. `list_templates` dengan `search` yang sesuai kategori bisnis (mis. `kuliner`, `kursus`, `skincare`, `jasa`, `properti`, `event`). Kalau hasilnya kosong, hasil itu berisi daftar `categories`; ulangi dengan kategori yang paling dekat, atau tanpa search.
+   Template `isPremium` hanya bisa dipakai di paket berbayar. Bila pengguna di paket gratis, utamakan template yang tidak premium.
 2. Pilih 1–3 kandidat dan jelaskan singkat alasannya, sertakan `demoUrl`. Kalau pengguna sudah memberi keleluasaan, pilih sendiri yang paling cocok.
 
 ## 3. Buat situs atau halaman
 
-- Situs baru: `create_site` dengan `name` dan `templateId`. Gunakan `subdomain` hanya bila pengguna memintanya.
+- Situs baru: `create_site` dengan `name` dan `templateId`. Gunakan `subdomain` hanya bila pengguna memintanya; tanpa itu, subdomain dibuat otomatis dari nama situs.
 - Situs yang sudah ada: `list_sites` untuk menemukan situsnya, lalu `create_page` dengan `templateId`.
 - Error batas paket (jumlah situs atau halaman) berarti pengguna perlu upgrade paket atau memakai situs yang sudah ada. Sampaikan apa adanya.
 
@@ -39,7 +40,15 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
    - Isi `href` setiap tombol CTA dengan tujuan aksi utama. Untuk WhatsApp: `https://wa.me/62xxxxxxxxxx?text=` diikuti pesan pembuka yang di-URL-encode, mis. `Halo%2C%20saya%20mau%20pesan%20...`.
    - Ganti gambar hanya bila pengguna memberi URL gambar. Jangan mengambil foto orang atau merek lain dari internet.
    - Elemen yang tersembunyi di satu breakpoint (`hiddenOn`) biasanya versi lain dari teks yang sama untuk desktop atau mobile. Isi keduanya dengan pesan yang sama.
-4. `update_page_seo`: `title` ≤ 60 karakter berisi produk + pembeda atau lokasi, `description` 120–160 karakter berisi manfaat + ajakan.
+   - **FAQ** (elemen `accordion`): kirim `items` berisi seluruh daftar pertanyaan baru (`title` + `body`). Jangan biarkan FAQ bawaan template, karena isinya klaim bisnis lain (ongkir, COD, retur). Jawaban yang belum diketahui ditulis sebagai tanda `[...]`.
+   - **Hitung mundur** (elemen `countdown`): bila ada promo nyata, atur `countdown` ke `mode: "date"` dengan `target` tanggal berakhirnya. Bila tidak ada, sembunyikan dengan `hidden: true` dan ubah teks di sekitarnya, karena urgensi palsu menyesatkan pembeli.
+   - Elemen sisa template yang tidak relevan dan tidak bisa ditulis ulang dengan jujur boleh disembunyikan dengan `hidden: true`.
+4. **Sesuaikan tampilan** bila pengguna punya warna, font, atau logo, atau template terasa kurang cocok. Pakai operasi desain berikut, bukan mengubah gaya per elemen:
+   - **Brand Kit**: `get_brand_kit` untuk melihat warna, font, dan gaya siap pakai, lalu `apply_brand_kit` dengan `styleId` (mis. `kopi-hangat`), dan/atau `colors` hex dan `fonts` dari daftar. Warna `background` harus terang dan `text` gelap agar tetap terbaca. Tawarkan 1–2 pilihan ke pengguna dulu.
+   - **Varian section**: `list_section_library` (tanpa argumen untuk melihat grup, lalu `search` atau `group`) dan `add_library_section` untuk menambah section yang kurang (mis. testimoni, FAQ, harga), atau `replaceSectionId` untuk mengganti desain section yang ada. Teks lama ikut dibawa; isi sisa teks contoh dengan `get_page_content` + `update_page_content`.
+   - **Susunan**: `arrange_sections` untuk mengurutkan ulang atau menyembunyikan section sisa template. Utamakan `hide` daripada `remove`.
+   - Setiap perubahan menyimpan versi riwayat dulu. Bila pengguna tidak suka hasilnya, `list_versions` lalu `restore_version` (dengan persetujuan pengguna).
+5. `update_page_seo`: `title` ≤ 60 karakter berisi produk + pembeda atau lokasi, `description` 120–160 karakter berisi manfaat + ajakan.
 
 ### Panduan copy yang menjual
 
