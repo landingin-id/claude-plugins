@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "landingin": {
+      "type": "http",
+      "url": "https://app.landingin.id/mcp"
+    }
+  }
+}

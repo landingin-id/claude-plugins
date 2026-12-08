@@ -1,0 +1,19 @@
+{
+  "name": "landingin",
+  "version": "0.2.0",
+  "description": "Hubungkan Claude ke akun Landingin Anda: pilih template, tulis copy yang menjual, atur SEO, dan publikasikan landing page.",
+  "author": {
+    "name": "Landingin",
+    "url": "https://landingin.id"
+  },
+  "homepage": "https://landingin.id",
+  "license": "MIT",
+  "keywords": [
+    "landing page",
+    "website builder",
+    "copywriting",
+    "indonesia",
+    "umkm"
+  ],
+  "privacyPolicyUrl": "https://app.landingin.id/legal/kebijakan-privasi"
+}
