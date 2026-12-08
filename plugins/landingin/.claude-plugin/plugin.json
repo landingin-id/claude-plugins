@@ -1,19 +1,27 @@
 {
   "name": "landingin",
-  "version": "0.4.0",
-  "description": "Hubungkan Claude ke akun Landingin Anda: pilih template, tulis copy yang menjual, atur SEO, dan publikasikan landing page.",
+  "displayName": "Landingin",
+  "version": "0.4.1",
+  "description": "Buat, desain, dan publikasikan landing page di akun Landingin dari percakapan: template, copy yang menjual, Brand Kit, section pustaka, SEO, dan riwayat versi.",
   "author": {
     "name": "Landingin",
+    "email": "info@landingin.id",
     "url": "https://landingin.id"
   },
   "homepage": "https://landingin.id",
+  "repository": "https://github.com/landingin-id/claude-plugins",
   "license": "MIT",
   "keywords": [
     "landing page",
     "website builder",
     "copywriting",
+    "brand kit",
     "indonesia",
     "umkm"
   ],
-  "privacyPolicyUrl": "https://app.landingin.id/legal/kebijakan-privasi"
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://app.landingin.id/claude",
+  "supportUrl": "https://app.landingin.id/kontak",
+  "privacyPolicyUrl": "https://app.landingin.id/legal/kebijakan-privasi",
+  "termsOfServiceUrl": "https://app.landingin.id/legal/syarat-ketentuan"
 }

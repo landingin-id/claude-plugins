@@ -6,16 +6,23 @@
   },
   "metadata": {
     "description": "Plugin resmi Landingin untuk Claude: buat, isi, dan publikasikan landing page dari percakapan.",
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "plugins": [
     {
       "name": "landingin",
       "source": "./plugins/landingin",
-      "description": "Hubungkan Claude ke akun Landingin Anda: pilih template, tulis copy yang menjual, atur SEO, dan publikasikan landing page.",
-      "version": "0.4.0",
+      "description": "Buat, desain, dan publikasikan landing page di akun Landingin dari percakapan: template, copy yang menjual, Brand Kit, section pustaka, SEO, dan riwayat versi.",
+      "version": "0.4.1",
       "category": "productivity",
-      "keywords": ["landing page", "website builder", "copywriting", "indonesia", "umkm"]
+      "keywords": [
+        "landing page",
+        "website builder",
+        "copywriting",
+        "indonesia",
+        "umkm"
+      ],
+      "displayName": "Landingin"
     }
   ]
 }
