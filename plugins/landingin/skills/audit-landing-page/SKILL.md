@@ -8,7 +8,7 @@ description: Audit dan perbaiki copy landing page yang sudah ada di akun Landing
 ## 1. Ambil isi halaman
 
 1. `list_sites`, lalu pastikan situs dan halaman mana yang dimaksud. Tanyakan bila ada lebih dari satu kandidat.
-2. `get_page_content` untuk seluruh isi halaman dan `check_page` untuk temuan otomatis (foto dan teks bawaan template, tanda `[...]`, tombol tanpa link, teks yang bertumpuk atau meluber). `get_site` memberi URL live dan status publikasi.
+2. `get_page_content` untuk seluruh isi halaman dan `check_page` untuk temuan otomatis (foto dan teks bawaan template, tanda `[...]`, tombol tanpa link, teks yang bertumpuk atau meluber). `get_site` memberi URL live dan status publikasi. Untuk menilai tampilan, lihat halamannya dengan `preview_page` (desktop dan mobile), lalu periksa detailnya (kontras CTA, ukuran judul, tema gelap/terang) dengan `inspect_page` dan `inspect_elements`; perbaikannya diterapkan dengan `edit_elements` setelah pengguna setuju.
 3. Tanyakan konteks yang belum diketahui: produk, target pembeli, aksi utama yang diinginkan, dan sumber traffic (iklan Meta/TikTok, Google, organik, atau bio Instagram). Pengunjung dari iklan butuh pesan yang sama persis dengan iklannya.
 
 ## 2. Nilai dengan daftar periksa

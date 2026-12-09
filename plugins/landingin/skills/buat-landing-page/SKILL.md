@@ -43,11 +43,21 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
    - **FAQ** (elemen `accordion`): kirim `items` berisi seluruh daftar pertanyaan baru (`title` + `body`). Jangan biarkan FAQ bawaan template, karena isinya klaim bisnis lain (ongkir, COD, retur). Jawaban yang belum diketahui ditulis sebagai tanda `[...]`.
    - **Hitung mundur** (elemen `countdown`): bila ada promo nyata, atur `countdown` ke `mode: "date"` dengan `target` tanggal berakhirnya. Bila tidak ada, sembunyikan dengan `hidden: true` dan ubah teks di sekitarnya, karena urgensi palsu menyesatkan pembeli.
    - Elemen sisa template yang tidak relevan dan tidak bisa ditulis ulang dengan jujur boleh disembunyikan dengan `hidden: true`.
-4. **Sesuaikan tampilan** bila pengguna punya warna, font, atau logo, atau template terasa kurang cocok. Pakai operasi desain berikut, bukan mengubah gaya per elemen:
+4. **Sesuaikan tampilan** bila pengguna punya warna, font, atau logo, atau template terasa kurang cocok. Mulai dari operasi desain berikut; turun ke edit per elemen (langkah 4b) hanya bila operasi ini tidak cukup:
    - **Brand Kit**: `get_brand_kit` untuk melihat warna, font, dan gaya siap pakai, lalu `apply_brand_kit` dengan `styleId` (mis. `kopi-hangat`), dan/atau `colors` hex dan `fonts` dari daftar. Warna `background` harus terang dan `text` gelap agar tetap terbaca. Tawarkan 1–2 pilihan ke pengguna dulu.
    - **Varian section**: `list_section_library` (tanpa argumen untuk melihat grup, lalu `search` atau `group`) dan `add_library_section` untuk menambah section yang kurang (mis. testimoni, FAQ, harga), atau `replaceSectionId` untuk mengganti desain section yang ada. Teks lama ikut dibawa; isi sisa teks contoh dengan `get_page_content` + `update_page_content`.
    - **Susunan**: `arrange_sections` untuk mengurutkan ulang atau menyembunyikan section sisa template. Utamakan `hide` daripada `remove`.
    - Setiap perubahan menyimpan versi riwayat dulu. Bila pengguna tidak suka hasilnya, `list_versions` lalu `restore_version` (dengan persetujuan pengguna).
+
+   **4b. Edit per elemen** untuk permintaan yang tidak terjangkau Brand Kit atau pustaka section: tema gelap jadi terang (atau sebaliknya), warna atau ukuran teks tertentu, menggeser atau mengubah ukuran elemen, menghapus elemen, atau menambah elemen baru.
+   - `inspect_page` dulu: lihat `pageBackground`, `tone` tiap section, warna teks yang dipakai, dan id elemen. Section berlatar `transparent` memperlihatkan latar halaman.
+   - `inspect_elements` dengan `sectionId` untuk properti lengkap section itu: gaya, posisi, override `responsive`, dan nilai `effective` di tablet/mobile. Elemen dengan layout atau gaya sendiri di tablet/mobile harus diubah di breakpoint itu juga (`set_breakpoint_layout`), dan latar section per breakpoint lewat `update_section` (`desktop`, `tablet`, `mobile`).
+   - `get_edit_catalog` sekali untuk skema input setiap operasi.
+   - `edit_elements` dengan banyak langkah sekaligus (maks. 60 per panggilan). Contoh tema terang: `set_page_background`, `update_section` untuk section yang punya latar sendiri, `update_element` untuk warna teks, latar kartu (termasuk warna dasar di dalam gradien), dan border, metadata widget (mis. warna kotak hitung mundur), lalu `set_navbar` untuk warna navbar.
+   - Elemen baru: `search_elements` (kind `element` untuk tombol, bingkai foto, mockup, stiker; kind `text` untuk kombinasi font), lalu langkah `insert_library`, lalu ubah teksnya dengan `update_element`. Item `premium` hanya untuk paket berbayar.
+   - Perbaiki semua `newLayoutErrors` di hasilnya (teks bertumpuk, tak terbaca, keluar batas) dengan `edit_elements` lagi.
+   - Teks di atas foto tidak bisa dinilai kontrasnya oleh pemeriksa. Lihat hasilnya dengan `preview_page` (dengan `sectionIds` section yang diubah, di `desktop` lalu `mobile`), dan perbaiki yang tampak salah.
+   - Logo berupa gambar tidak ikut berubah warna; untuk tema terang dengan logo putih, minta logo versi gelap lalu pasang dengan `apply_brand_kit` (`logo`).
 5. **Ganti foto contoh template.** Foto bawaan template hampir selalu milik bisnis lain (headphone di toko sepatu, model berhijab di toko kopi), jadi jangan dibiarkan:
    - Bila pengguna memberi URL foto, pasang dengan `set_images`.
    - Bila tidak, `find_photos` dengan query bahasa Inggris yang konkret dan `orientation` sesuai bentuk slotnya. Lihat pratinjaunya, pilih yang benar-benar cocok, hindari logo merek dan wajah orang yang bisa dikira pelanggan atau mentor asli. Pasang dengan `set_images` (sertakan `trackUrl`).
@@ -68,7 +78,7 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
 
 ## 5. Tinjau, lalu publikasikan
 
-1. Jalankan `check_page`. Perbaiki yang dilaporkannya: foto dan teks contoh yang tersisa, tanda `[...]` yang bisa diisi, tombol tanpa link, dan teks yang diperkirakan bertumpuk atau meluber (persingkat teksnya). Jalankan lagi sampai yang tersisa hanya data yang memang harus diisi pengguna.
+1. Jalankan `check_page`, lalu `preview_page` (desktop, kemudian mobile) untuk melihat halamannya seperti pengunjung melihatnya. Perbaiki yang dilaporkan atau terlihat janggal: foto dan teks contoh yang tersisa, tanda `[...]` yang bisa diisi, tombol tanpa link, dan teks yang diperkirakan bertumpuk atau meluber (persingkat teksnya), serta teks yang sulit dibaca di atas foto atau warna yang tidak serasi di pratinjau. Jalankan lagi sampai yang tersisa hanya data yang memang harus diisi pengguna.
 2. Tunjukkan ringkasan kepada pengguna: template yang dipakai, headline, CTA beserta tujuannya, judul SEO, bagian yang masih berupa tanda `[...]`, dan `editorUrl` agar mereka bisa melihat dan merapikan sendiri di editor.
 3. Ingatkan pengguna untuk tidak membuka editor situs itu selama Claude masih mengedit, agar perubahan tidak tertimpa.
 4. **Publikasikan hanya setelah pengguna setuju**: `publish_page` (satu halaman) atau `publish_site` (semua halaman). Lalu berikan URL live-nya.
