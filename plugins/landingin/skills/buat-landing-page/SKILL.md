@@ -38,7 +38,7 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
 3. Tulis copy baru dengan panduan di bawah, lalu kirim **satu** panggilan `update_page_content` berisi semua perubahan.
    - Jaga panjang teks mendekati teks asli (±30%), karena desain template dihitung untuk panjang itu. Heading yang terlalu panjang akan merusak layout.
    - Isi `href` setiap tombol CTA dengan tujuan aksi utama. Untuk WhatsApp: `https://wa.me/62xxxxxxxxxx?text=` diikuti pesan pembuka yang di-URL-encode, mis. `Halo%2C%20saya%20mau%20pesan%20...`.
-   - Ganti gambar hanya bila pengguna memberi URL gambar. Jangan mengambil foto orang atau merek lain dari internet.
+   - Foto diganti di langkah berikutnya (`set_images`), bukan lewat `update_page_content`.
    - Elemen yang tersembunyi di satu breakpoint (`hiddenOn`) biasanya versi lain dari teks yang sama untuk desktop atau mobile. Isi keduanya dengan pesan yang sama.
    - **FAQ** (elemen `accordion`): kirim `items` berisi seluruh daftar pertanyaan baru (`title` + `body`). Jangan biarkan FAQ bawaan template, karena isinya klaim bisnis lain (ongkir, COD, retur). Jawaban yang belum diketahui ditulis sebagai tanda `[...]`.
    - **Hitung mundur** (elemen `countdown`): bila ada promo nyata, atur `countdown` ke `mode: "date"` dengan `target` tanggal berakhirnya. Bila tidak ada, sembunyikan dengan `hidden: true` dan ubah teks di sekitarnya, karena urgensi palsu menyesatkan pembeli.
@@ -48,7 +48,12 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
    - **Varian section**: `list_section_library` (tanpa argumen untuk melihat grup, lalu `search` atau `group`) dan `add_library_section` untuk menambah section yang kurang (mis. testimoni, FAQ, harga), atau `replaceSectionId` untuk mengganti desain section yang ada. Teks lama ikut dibawa; isi sisa teks contoh dengan `get_page_content` + `update_page_content`.
    - **Susunan**: `arrange_sections` untuk mengurutkan ulang atau menyembunyikan section sisa template. Utamakan `hide` daripada `remove`.
    - Setiap perubahan menyimpan versi riwayat dulu. Bila pengguna tidak suka hasilnya, `list_versions` lalu `restore_version` (dengan persetujuan pengguna).
-5. `update_page_seo`: `title` ≤ 60 karakter berisi produk + pembeda atau lokasi, `description` 120–160 karakter berisi manfaat + ajakan.
+5. **Ganti foto contoh template.** Foto bawaan template hampir selalu milik bisnis lain (headphone di toko sepatu, model berhijab di toko kopi), jadi jangan dibiarkan:
+   - Bila pengguna memberi URL foto, pasang dengan `set_images`.
+   - Bila tidak, `find_photos` dengan query bahasa Inggris yang konkret dan `orientation` sesuai bentuk slotnya. Lihat pratinjaunya, pilih yang benar-benar cocok, hindari logo merek dan wajah orang yang bisa dikira pelanggan atau mentor asli. Pasang dengan `set_images` (sertakan `trackUrl`).
+   - `targetId` bisa id elemen gambar, elemen berlatar foto (`imageRole: "background"`), atau id section yang punya `backgroundImage`.
+   - Foto yang tidak bisa diganti dengan jujur (testimoni, mentor, foto produk asli) sembunyikan saja dan minta pengguna mengirim foto aslinya.
+6. `update_page_seo`: `title` ≤ 60 karakter berisi produk + pembeda atau lokasi, `description` 120–160 karakter berisi manfaat + ajakan.
 
 ### Panduan copy yang menjual
 
@@ -63,9 +68,10 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
 
 ## 5. Tinjau, lalu publikasikan
 
-1. Tunjukkan ringkasan kepada pengguna: template yang dipakai, headline, CTA beserta tujuannya, judul SEO, bagian yang masih berupa tanda `[...]`, dan `editorUrl` agar mereka bisa melihat dan merapikan sendiri di editor.
-2. Ingatkan pengguna untuk tidak membuka editor situs itu selama Claude masih mengedit, agar perubahan tidak tertimpa.
-3. **Publikasikan hanya setelah pengguna setuju**: `publish_page` (satu halaman) atau `publish_site` (semua halaman). Lalu berikan URL live-nya.
+1. Jalankan `check_page`. Perbaiki yang dilaporkannya: foto dan teks contoh yang tersisa, tanda `[...]` yang bisa diisi, tombol tanpa link, dan teks yang diperkirakan bertumpuk atau meluber (persingkat teksnya). Jalankan lagi sampai yang tersisa hanya data yang memang harus diisi pengguna.
+2. Tunjukkan ringkasan kepada pengguna: template yang dipakai, headline, CTA beserta tujuannya, judul SEO, bagian yang masih berupa tanda `[...]`, dan `editorUrl` agar mereka bisa melihat dan merapikan sendiri di editor.
+3. Ingatkan pengguna untuk tidak membuka editor situs itu selama Claude masih mengedit, agar perubahan tidak tertimpa.
+4. **Publikasikan hanya setelah pengguna setuju**: `publish_page` (satu halaman) atau `publish_site` (semua halaman). Lalu berikan URL live-nya.
 
 ## Bila tools tidak tersedia
 

@@ -8,7 +8,7 @@ description: Audit dan perbaiki copy landing page yang sudah ada di akun Landing
 ## 1. Ambil isi halaman
 
 1. `list_sites`, lalu pastikan situs dan halaman mana yang dimaksud. Tanyakan bila ada lebih dari satu kandidat.
-2. `get_page_content` untuk seluruh isi halaman. `get_site` memberi URL live dan status publikasi.
+2. `get_page_content` untuk seluruh isi halaman dan `check_page` untuk temuan otomatis (foto dan teks bawaan template, tanda `[...]`, tombol tanpa link, teks yang bertumpuk atau meluber). `get_site` memberi URL live dan status publikasi.
 3. Tanyakan konteks yang belum diketahui: produk, target pembeli, aksi utama yang diinginkan, dan sumber traffic (iklan Meta/TikTok, Google, organik, atau bio Instagram). Pengunjung dari iklan butuh pesan yang sama persis dengan iklannya.
 
 ## 2. Nilai dengan daftar periksa
@@ -23,7 +23,8 @@ Beri setiap poin status ✅ baik, ⚠️ perlu perbaikan, atau ❌ masalah besar
 6. **Bukti**: apakah ada testimoni, angka, atau jaminan yang nyata? Tandai klaim yang terdengar dikarang karena itu merusak kepercayaan.
 7. **Keberatan**: harga, ongkir, garansi, cara pesan, dan waktu proses. Sudah terjawab?
 8. **SEO**: `title` (≤ 60 karakter, ada kata kunci produk) dan `description` (120–160 karakter).
-9. **Sisa template**: apakah FAQ (`items` pada elemen `accordion`) dan hitung mundur (`countdown`) masih berisi isi bawaan template atau urgensi tanpa promo nyata? Perbaiki lewat `items`/`countdown`, atau sembunyikan dengan `hidden: true`.
+9. **Foto**: apakah foto masih bawaan template atau tidak sesuai produk? Usulkan penggantinya lewat `find_photos` + `set_images`, atau minta foto asli dari pengguna.
+10. **Sisa template**: apakah FAQ (`items` pada elemen `accordion`) dan hitung mundur (`countdown`) masih berisi isi bawaan template atau urgensi tanpa promo nyata? Perbaiki lewat `items`/`countdown`, atau sembunyikan dengan `hidden: true`.
 10. **Konsistensi mobile**: elemen dengan `hiddenOn` berpasangan. Apakah versi desktop dan mobile menyampaikan pesan yang sama?
 
 ## 3. Usulkan perbaikan
@@ -36,7 +37,7 @@ Beri setiap poin status ✅ baik, ⚠️ perlu perbaikan, atau ❌ masalah besar
 
 ## 4. Terapkan bila disetujui
 
-1. Setelah pengguna setuju (semua usulan atau sebagian), kirim satu `update_page_content` dan, bila perlu, `update_page_seo`.
+1. Setelah pengguna setuju (semua usulan atau sebagian), kirim satu `update_page_content`, lalu `set_images` dan `update_page_seo` bila perlu. Jalankan `check_page` lagi untuk memastikan tidak ada yang tertinggal.
    Masalah alur (bagian hilang atau urutan janggal) diperbaiki dengan `add_library_section` dan `arrange_sections`; masalah tampilan (warna tidak konsisten, kontras rendah) dengan `apply_brand_kit`. Setiap perubahan menyimpan versi riwayat, jadi bisa dibatalkan dengan `restore_version`.
 2. Ingatkan pengguna untuk menutup editor situs itu selama perubahan diterapkan.
 3. Perubahan tersimpan sebagai draf. Tawarkan `publish_page` dan jalankan hanya setelah pengguna setuju.

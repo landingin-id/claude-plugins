@@ -10,7 +10,7 @@ Claude tidak menggambar desain dari nol. Ia memakai template, gaya siap pakai, d
 - **Skill `buat-landing-page`**: alur membuat landing page dari nol sampai siap publikasi.
 - **Skill `audit-landing-page`**: audit halaman yang sudah ada, usulan perbaikan sebelum → sesudah, lalu menerapkannya.
 
-## Tools (20)
+## Tools (23)
 
 **Situs dan halaman**
 - `list_sites`: daftar situs, halaman, status publikasi, URL live, dan link editor.
@@ -24,6 +24,11 @@ Claude tidak menggambar desain dari nol. Ia memakai template, gaya siap pakai, d
 - `get_page_content`: ringkasan isi halaman per section (teks, tombol, gambar, FAQ, hitung mundur).
 - `update_page_content`: ubah teks, link tombol, gambar, isi FAQ, hitung mundur, atau sembunyikan elemen. Semua perubahan disimpan sekaligus atau tidak sama sekali.
 - `update_page_seo`: nama, slug, judul SEO, dan meta description.
+
+**Foto dan pemeriksaan**
+- `find_photos`: cari foto stok gratis dari Unsplash, lengkap dengan pratinjau, supaya Claude bisa memilih foto yang cocok.
+- `set_images`: ganti foto elemen, latar kartu, atau latar section dengan foto pilihan atau URL dari Anda.
+- `check_page`: periksa halaman sebelum dilaporkan: foto dan teks yang masih bawaan template, tanda `[...]`, tombol tanpa link, serta teks yang diperkirakan bertumpuk atau meluber di desktop, tablet, dan mobile.
 
 **Desain**
 - `get_brand_kit` / `apply_brand_kit`: warna brand, font, logo, atau 8 gaya siap pakai untuk seluruh situs.
@@ -57,6 +62,7 @@ Akses yang diberikan hanya untuk situs, halaman, template, desain, riwayat versi
 
 - "Buatkan landing page jualan kopi susu gula aren di Bandung, tombolnya ke WhatsApp 0812xxxx."
 - "Pakai warna brand saya #8a4b2a dan font Playfair Display untuk seluruh situs."
+- "Ganti semua foto contoh dengan foto sneakers yang cocok, lalu cek apakah halamannya sudah siap."
 - "Ganti desain bagian testimoni dengan yang lebih modern, lalu pindahkan ke atas bagian harga."
 - "Halaman promo kursus saya sepi pendaftar, tolong audit dan perbaiki copy-nya."
 - "Kembalikan halaman ke versi kemarin."
