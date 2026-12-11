@@ -37,7 +37,7 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
 2. Baca struktur template dulu. Pahami peran tiap section (hero, masalah, solusi, manfaat, testimoni, harga, FAQ, CTA) dari nama section dan teks contohnya.
 3. Tulis copy baru dengan panduan di bawah, lalu kirim **satu** panggilan `update_page_content` berisi semua perubahan.
    - Jaga panjang teks mendekati teks asli (±30%), karena desain template dihitung untuk panjang itu. Heading yang terlalu panjang akan merusak layout.
-   - Isi `href` setiap tombol CTA dengan tujuan aksi utama. Untuk WhatsApp: `https://wa.me/62xxxxxxxxxx?text=` diikuti pesan pembuka yang di-URL-encode, mis. `Halo%2C%20saya%20mau%20pesan%20...`.
+   - Isi `href` setiap tombol CTA dengan tujuan aksi utama. Untuk WhatsApp: link klik-untuk-chat resmi WhatsApp dengan nomor berformat `62...` dan parameter `text` berisi pesan pembuka yang di-URL-encode, mis. `Halo%2C%20saya%20mau%20pesan%20...`.
    - Foto diganti di langkah berikutnya (`set_images`), bukan lewat `update_page_content`.
    - Elemen yang tersembunyi di satu breakpoint (`hiddenOn`) biasanya versi lain dari teks yang sama untuk desktop atau mobile. Isi keduanya dengan pesan yang sama.
    - **FAQ** (elemen `accordion`): kirim `items` berisi seluruh daftar pertanyaan baru (`title` + `body`). Jangan biarkan FAQ bawaan template, karena isinya klaim bisnis lain (ongkir, COD, retur). Jawaban yang belum diketahui ditulis sebagai tanda `[...]`.
@@ -85,8 +85,6 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
 
 ## Bila tools tidak tersedia
 
-Kalau tools `landingin` tidak muncul, akun pengguna belum terhubung. Arahkan pengguna sesuai aplikasinya:
-- **Claude Code**: jalankan `/mcp`, pilih `landingin`, lalu Authenticate. Browser akan membuka login Landingin; login lalu klik **Izinkan**.
-- **Claude di web, desktop, atau HP**: tambahkan connector kustom dengan URL `https://app.landingin.id/mcp`. Petunjuknya ada di dashboard Landingin, menu **Hubungkan Claude**.
+Kalau tools `landingin` tidak muncul, akun pengguna belum terhubung. Minta pengguna menghubungkan connector Landingin di aplikasi Claude yang dipakai dan masuk ke akun Landingin (klik **Izinkan** di halaman login). Petunjuk untuk setiap aplikasi ada di dashboard Landingin, menu **Hubungkan Claude**.
 
 Sementara itu, Anda tetap bisa menulis draf copy per section supaya bisa ditempel manual di editor.

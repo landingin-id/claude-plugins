@@ -25,7 +25,7 @@ Beri setiap poin status ✅ baik, ⚠️ perlu perbaikan, atau ❌ masalah besar
 8. **SEO**: `title` (≤ 60 karakter, ada kata kunci produk) dan `description` (120–160 karakter).
 9. **Foto**: apakah foto masih bawaan template atau tidak sesuai produk? Usulkan penggantinya lewat `find_photos` + `set_images`, atau minta foto asli dari pengguna.
 10. **Sisa template**: apakah FAQ (`items` pada elemen `accordion`) dan hitung mundur (`countdown`) masih berisi isi bawaan template atau urgensi tanpa promo nyata? Perbaiki lewat `items`/`countdown`, atau sembunyikan dengan `hidden: true`.
-10. **Konsistensi mobile**: elemen dengan `hiddenOn` berpasangan. Apakah versi desktop dan mobile menyampaikan pesan yang sama?
+11. **Konsistensi mobile**: elemen dengan `hiddenOn` berpasangan. Apakah versi desktop dan mobile menyampaikan pesan yang sama?
 
 ## 3. Usulkan perbaikan
 
@@ -33,7 +33,7 @@ Beri setiap poin status ✅ baik, ⚠️ perlu perbaikan, atau ❌ masalah besar
 - Untuk setiap perbaikan, tampilkan teks **sebelum → sesudah** dan alasan singkatnya.
 - Jaga panjang teks mendekati aslinya (±30%) agar layout tidak rusak.
 - Jangan mengarang testimoni, angka, atau sertifikasi. Pakai tanda `[...]` untuk data yang harus diisi pengguna.
-- Perubahan struktur (menambah atau memindah section) tidak bisa dilakukan lewat tools ini. Sarankan pengguna melakukannya di editor (`editorUrl`).
+- Perubahan struktur (menambah, mengganti, atau memindah section) dilakukan dengan `add_library_section` dan `arrange_sections`. Sertakan `editorUrl` bila pengguna ingin merapikan sendiri di editor.
 
 ## 4. Terapkan bila disetujui
 

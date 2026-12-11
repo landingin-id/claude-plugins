@@ -1,11 +1,10 @@
 {
   "name": "landingin",
   "displayName": "Landingin",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Buat, desain, dan publikasikan landing page di akun Landingin dari percakapan: template, copy yang menjual, Brand Kit, section pustaka, foto stok, pemeriksaan halaman, SEO, dan riwayat versi.",
   "author": {
     "name": "Landingin",
-    "email": "info@landingin.id",
     "url": "https://landingin.id"
   },
   "homepage": "https://landingin.id",

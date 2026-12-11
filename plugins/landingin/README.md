@@ -6,7 +6,7 @@ Claude tidak menggambar desain dari nol. Ia memakai template, gaya siap pakai, s
 
 ## Isi plugin
 
-- **Connector MCP `landingin`** (remote, `https://app.landingin.id/mcp`, login OAuth, tanpa API key).
+- **Connector MCP `landingin`** (remote, login OAuth ke akun Landingin).
 - **Skill `buat-landing-page`**: alur membuat landing page dari nol sampai siap publikasi.
 - **Skill `audit-landing-page`**: audit halaman yang sudah ada, usulan perbaikan sebelum → sesudah, lalu menerapkannya.
 
@@ -49,22 +49,13 @@ Claude tidak menggambar desain dari nol. Ia memakai template, gaya siap pakai, s
 **Publikasi**
 - `publish_page`, `publish_site`, `unpublish_page`: tayangkan atau turunkan halaman, selalu setelah Anda setuju.
 
-## Pemasangan
+## Menghubungkan akun
 
-**Claude Code**
-
-```
-/plugin marketplace add landingin-id/claude-plugins
-/plugin install landingin@landingin
-```
-
-Saat pertama dipakai, jalankan `/mcp`, pilih **landingin**, lalu **Authenticate**. Browser akan membuka halaman login Landingin: masuk, lalu klik **Izinkan**.
-
-**Claude di web, desktop, atau HP**: tambahkan connector kustom dengan URL `https://app.landingin.id/mcp`. Petunjuknya ada di dashboard Landingin, menu **Hubungkan Claude**.
+Saat pertama dipakai, Claude meminta Anda masuk ke akun Landingin. Halaman login Landingin terbuka di browser: masuk, lalu klik **Izinkan**. Petunjuk lengkap untuk setiap aplikasi Claude ada di dashboard Landingin, menu **Hubungkan Claude**.
 
 ## Keamanan dan privasi
 
-Akses yang diberikan hanya untuk situs, halaman, template, desain, riwayat versi, dan publikasi. Billing, pembayaran, domain, kredit AI, tim, dan pengaturan akun tidak bisa diakses, dan situs tidak bisa dihapus lewat Claude. Akses bisa dicabut kapan saja di dashboard Landingin, menu **Hubungkan Claude → Aplikasi terhubung**. Kebijakan privasi: https://app.landingin.id/legal/kebijakan-privasi
+Akses yang diberikan hanya untuk situs, halaman, template, desain, riwayat versi, dan publikasi. Billing, pembayaran, domain, kredit AI, tim, dan pengaturan akun tidak bisa diakses, dan situs tidak bisa dihapus lewat Claude. Akses bisa dicabut kapan saja di dashboard Landingin, menu **Hubungkan Claude → Aplikasi terhubung**.
 
 ## Contoh permintaan
 
@@ -77,4 +68,4 @@ Akses yang diberikan hanya untuk situs, halaman, template, desain, riwayat versi
 - "Halaman promo kursus saya sepi pendaftar, tolong audit dan perbaiki copy-nya."
 - "Kembalikan halaman ke versi kemarin."
 
-Bantuan: info@landingin.id
+Bantuan: lewat menu **Kontak** di dashboard Landingin.
