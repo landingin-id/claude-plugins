@@ -10,7 +10,7 @@ Claude tidak menggambar desain dari nol. Ia memakai template, gaya siap pakai, s
 - **Skill `buat-landing-page`**: alur membuat landing page dari nol sampai siap publikasi.
 - **Skill `audit-landing-page`**: audit halaman yang sudah ada, usulan perbaikan sebelum → sesudah, lalu menerapkannya.
 
-## Tools (29)
+## Tools (30)
 
 **Situs dan halaman**
 - `list_sites`: daftar situs, halaman, status publikasi, URL live, dan link editor.
@@ -21,8 +21,9 @@ Claude tidak menggambar desain dari nol. Ia memakai template, gaya siap pakai, s
 - `apply_template_to_page`: ganti seluruh isi halaman dengan template lain.
 
 **Isi dan SEO**
-- `get_page_content`: ringkasan isi halaman per section (teks, tombol, gambar, FAQ, hitung mundur).
-- `update_page_content`: ubah teks, link tombol, gambar, isi FAQ, hitung mundur, atau sembunyikan elemen. Semua perubahan disimpan sekaligus atau tidak sama sekali.
+- `get_business`: nomor WhatsApp untuk pembeli dan produk aktif di Toko, supaya harga dan kontak di halaman sesuai data asli.
+- `get_page_content`: ringkasan isi halaman per section (teks, tombol, gambar, FAQ, hitung mundur, formulir, checkout).
+- `update_page_content`: ubah teks, link tombol, gambar, isi FAQ, hitung mundur, formulir, produk checkout, atau sembunyikan elemen. Kotak teks dan elemen di bawahnya menyesuaikan panjang teks baru. Semua perubahan disimpan sekaligus atau tidak sama sekali.
 - `update_page_seo`: nama, slug, judul SEO, dan meta description.
 
 **Foto dan pemeriksaan**

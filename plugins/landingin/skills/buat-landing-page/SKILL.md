@@ -33,15 +33,17 @@ Jangan mengarang testimoni, angka penjualan, rating, sertifikasi, atau klaim "no
 
 ## 4. Tulis ulang isinya
 
-1. `get_page_content` untuk melihat semua elemen per section.
+1. `get_business` untuk nomor WhatsApp, produk, dan harga asli di akun pengguna. Pakai data itu dan jangan menanyakannya lagi; yang kosong ditanyakan, jangan dikarang. Lalu `get_page_content` untuk melihat semua elemen per section.
 2. Baca struktur template dulu. Pahami peran tiap section (hero, masalah, solusi, manfaat, testimoni, harga, FAQ, CTA) dari nama section dan teks contohnya.
 3. Tulis copy baru dengan panduan di bawah, lalu kirim **satu** panggilan `update_page_content` berisi semua perubahan.
-   - Jaga panjang teks mendekati teks asli (±30%), karena desain template dihitung untuk panjang itu. Heading yang terlalu panjang akan merusak layout.
+   - Jaga panjang teks mendekati teks asli (±30%), karena desain template dihitung untuk panjang itu. Kotak teks membesar dan mendorong elemen di bawahnya, tetapi heading yang terlalu panjang tetap mengganggu komposisi. Perbaiki `newLayoutErrors` di hasilnya.
    - Isi `href` setiap tombol CTA dengan tujuan aksi utama. Untuk WhatsApp: link klik-untuk-chat resmi WhatsApp dengan nomor berformat `62...` dan parameter `text` berisi pesan pembuka yang di-URL-encode, mis. `Halo%2C%20saya%20mau%20pesan%20...`.
    - Foto diganti di langkah berikutnya (`set_images`), bukan lewat `update_page_content`.
    - Elemen yang tersembunyi di satu breakpoint (`hiddenOn`) biasanya versi lain dari teks yang sama untuk desktop atau mobile. Isi keduanya dengan pesan yang sama.
    - **FAQ** (elemen `accordion`): kirim `items` berisi seluruh daftar pertanyaan baru (`title` + `body`). Jangan biarkan FAQ bawaan template, karena isinya klaim bisnis lain (ongkir, COD, retur). Jawaban yang belum diketahui ditulis sebagai tanda `[...]`.
    - **Hitung mundur** (elemen `countdown`): bila ada promo nyata, atur `countdown` ke `mode: "date"` dengan `target` tanggal berakhirnya. Bila tidak ada, sembunyikan dengan `hidden: true` dan ubah teks di sekitarnya, karena urgensi palsu menyesatkan pembeli.
+   - **Formulir** (elemen `form`): kirim `form` berisi judul, `fields`, teks tombol, dan pesan terima kasih yang sesuai. Minta hanya data yang benar-benar dibutuhkan.
+   - **Checkout** (elemen `checkout`): isi `productId` dengan id produk dari `get_business`. `productId` bawaan template bukan milik pengguna. Bila pembeli diarahkan ke WhatsApp, kirim `href` dan elemen itu menjadi tombol di tempat yang sama. Tombol biasa juga bisa dijadikan checkout dengan `productId`.
    - Elemen sisa template yang tidak relevan dan tidak bisa ditulis ulang dengan jujur boleh disembunyikan dengan `hidden: true`.
 4. **Sesuaikan tampilan** bila pengguna punya warna, font, atau logo, atau template terasa kurang cocok. Mulai dari operasi desain berikut; turun ke edit per elemen (langkah 4b) hanya bila operasi ini tidak cukup:
    - **Brand Kit**: `get_brand_kit` untuk melihat warna, font, dan gaya siap pakai, lalu `apply_brand_kit` dengan `styleId` (mis. `kopi-hangat`), dan/atau `colors` hex dan `fonts` dari daftar. Warna `background` harus terang dan `text` gelap agar tetap terbaca. Tawarkan 1–2 pilihan ke pengguna dulu.
